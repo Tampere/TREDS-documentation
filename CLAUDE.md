@@ -6,7 +6,7 @@ If this repo is checked out inside a Tampere-design-system clone, that repo's CL
 
 ## What this repo is
 
-The documentation site for TREDS (`@tampere/treds`), a Next.js static export (`out/`). It is to be hosted on the City of Tampere's Azure. The library lives in [Tampere/Tampere-design-system](https://github.com/Tampere/Tampere-design-system).
+The documentation site for TREDS (`@tampere/treds`), a Next.js static export (`out/`). It is hosted on the City of Tampere's Azure at https://treds.tampere.fi. The library lives in [Tampere/Tampere-design-system](https://github.com/Tampere/Tampere-design-system).
 
 The site is built on the **published package**, never the library's source, so it tests what consumers actually install: TREDS #177 (the dist has no `'use client'`) only shows up there. A bug you hit here is usually a library bug: file it in the TREDS repo rather than working around it silently.
 
@@ -53,7 +53,7 @@ Before opening a PR:
 
 Start as soon as the TREDS release PR (`chore/release-vX.Y.Z`) is open, not after publishing. The docs build is the release candidate's acceptance test, and a published version can't be withdrawn from GitHub Packages, so the release PR isn't merged until this repo's PR builds.
 
-**Prepare, on a `chore/treds-vX.Y.Z` branch, while the release PR is open:**
+**Prepare, on a `chore/treds-vX.Y.Z` branch off the open release branch (see [Releasing the site](#releasing-the-site)), while the release PR is open:**
 
 1. Build the tarball from the release branch's head, since the library has no `prepack` and packs whatever `dist/` is on disk. In a clean checkout of that commit: `npm ci && npm run build && npm pack`.
 2. Replace the tarball in `vendor/`, then update `@tampere/treds` in `package.json` and the tarball name in the README.
@@ -65,11 +65,21 @@ Start as soon as the TREDS release PR (`chore/release-vX.Y.Z`) is open, not afte
 **Finish, after the GitHub Release and the publish run:**
 
 7. Pack the `vX.Y.Z` tag the same way and compare it with the vendored tarball (`diff -r` of the two extracted `package/` folders). If they differ, replace the vendored one and rebuild.
-8. Run `npm run build` without `TREDS_CHANGELOG`, so the history comes from the tag, then mark the PR ready and merge it.
+8. Run `npm run build` without `TREDS_CHANGELOG`, so the history comes from the tag, then mark the PR ready and merge it into the release branch.
+
+## Releasing the site
+
+The Azure pipeline polls `main` hourly and deploys every new merge to a dev environment, and a City employee approves each promotion to production. So `main` only takes whole releases, never single changes.
+
+- There is one open release branch at a time, named `release/v<TREDS version>-docs.<N>`, e.g. `release/v1.0.1-docs.1`, where N counts the site releases on that TREDS version. If a TREDS update lands on it, rename the branch to the new version and `docs.1`; GitHub retargets its open PRs.
+- Branch every change off the release branch and open its PR against it, not `main`.
+- When the release is ready, open one PR from the release branch to `main` and merge it with a merge commit. List every issue the release fixes in that PR's description as `Closes #N`: the keyword only closes issues when a PR merges into `main`, so it does nothing in PRs against the release branch.
+- Before merging the release PR, retarget any PR that isn't ready to the next release branch. Merged branches are deleted automatically, and GitHub then retargets their open PRs to `main`.
+- A fix that can't wait for the release goes in its own PR against `main`. Then merge `main` into the release branch.
 
 ## Git and pull requests
 
-- `main` is protected: every change goes through a PR.
+- `main` is protected: every change goes through a PR. Changes reach it only through a release PR, apart from urgent fixes (see [Releasing the site](#releasing-the-site)).
 - Branches are `type/short-description`, e.g. `docs/breadcrumbs-default-label`.
 - Commits follow Conventional Commits, without an issue scope (this repo has no backlog of its own): `docs: …`, `fix: …`, `feat: …`, `chore: …`.
 - If AI was used for the change, end the commit message with a `Co-Authored-By: Claude <noreply@anthropic.com>` trailer.

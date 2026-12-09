@@ -30,6 +30,7 @@ There is no ESLint or test setup.
 - **No literal design values.** In TSX, use `vars` from the package. TREDS's CSS variable names are hashed (#180), so `globals.css` uses the stable custom properties from `src/docs-ui/tokenVars.ts`: add one there if you need it. Breakpoints stay literal because media queries can't use `var()`, and so do column and max widths, which TREDS has no token for. For any other value without a token, file a library issue; never edit the library's token files from here.
 - **Never copy a token value (colour, size, spacing) into content.** Foundations tables render it from the package's token exports.
 - Write comments that carry the non-obvious why, as `src/treds.ts` and `tokenVars.ts` do.
+- `AGENTS.md` is managed by `next dev`: commit its changes as they come, and don't turn it off, since `experimental.agentUpgrade: false` also silences Next's security warnings. Upgrade Next.js only in its own PR.
 
 ## Writing content
 

@@ -77,6 +77,7 @@ The Azure pipeline polls `main` hourly and deploys every new merge to a dev envi
 - When the release is ready, open one PR from the release branch to `main` and merge it with a merge commit. List every issue the release fixes in that PR's description as `Closes #N`: the keyword only closes issues when a PR merges into `main`, so it does nothing in PRs against the release branch.
 - Before merging the release PR, retarget any PR that isn't ready to the next release branch. Merged branches are deleted automatically, and GitHub then retargets their open PRs to `main`.
 - A fix that can't wait for the release goes in its own PR against `main`. Then merge `main` into the release branch.
+- Dependabot's security PRs always target `main`, so don't merge them by default: make the fix in a PR against the release branch, and Dependabot closes its PR once the release reaches `main`. Merge one directly only if it can't wait.
 
 ## Git and pull requests
 

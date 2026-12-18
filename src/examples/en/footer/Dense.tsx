@@ -7,7 +7,10 @@ export default function Dense() {
     <Footer
       variant="dense"
       copyrightText={`Copyright © City of Tampere ${new Date().getFullYear()}`}
-      accessibilityStatement={{ label: 'Accessibility statement', href: '#accessibility' }}
+      accessibilityStatement={{
+        label: 'Accessibility statement',
+        href: '#accessibility-statement',
+      }}
     />
   );
 }

@@ -53,6 +53,8 @@ An icon supports the label and doesn't replace it. An icon that points a directi
 
 - Say what happens, even out of context: "Submit application", not "OK". On an icon-only button, say it with `aria-label`.
 - Don't use a button to move to another page. Screen readers announce it as a button, and users expect an action.
+- Make the result of pressing a button perceivable: move focus to it, or announce it in a `role="status"` region.
+- Avoid identical button labels on one page. If you can't, give screen reader users the context that tells them apart.
 - Prefer an enabled button that tells the user what is missing over a disabled one. A disabled button is removed from the focus order, so screen reader users may not find it.
 
 ## API

@@ -46,6 +46,7 @@ When it opens, Modal moves focus to the first focusable element, which is the cl
 - Give the close button a name in the page language through `closeButtonProps`, for example "Close".
 - `onClose` is the only way Modal closes. Update the `opened` state in it, or Esc, the backdrop click and the close button do nothing.
 - In a form, move focus to the first field with the `data-autofocus` attribute.
+- When the dialog closes, focus returns to the element that opened it. If that element is gone, for example because the dialog deleted it, move focus yourself: to the next item in the list, or to the previous one if it was the last.
 
 ## API
 

@@ -57,7 +57,7 @@ Use a text field when the user types a short, single-line answer that can't be c
 - Say in the error message what's wrong and how to fix it: "Check the email address. It should look like name@example.com."
 - Mark required fields consistently across the form.
 - Before you use `disabled`, consider showing the information as plain text instead, because a disabled field can't be reached with the keyboard.
-- Set `type` and `autoComplete` on personal data such as name, email and phone number, so the browser can fill them in.
+- Set `type` and `autoComplete` on personal data such as name, email and phone number, so the browser can fill them in: for example `type="email"` with `autoComplete="email"`, and `type="tel"` with `autoComplete="tel"`.
 - Always set `clearButtonLabel` when you use `showClearButton`, because the button has no default name.
 - Return focus to the field when the clear button is pressed. Otherwise focus is lost to the top of the page along with the button.
 - An error message doesn't announce itself when it appears. When a form is submitted with errors, move focus to the first invalid field in a short, simple form. In a complex form, move it to an error summary that links to each invalid field.

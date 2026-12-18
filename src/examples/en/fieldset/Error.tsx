@@ -35,7 +35,6 @@ export default function WithError() {
               );
             }}
             error={invalid}
-            aria-invalid={invalid}
           />
         ))}
       </div>

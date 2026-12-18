@@ -34,7 +34,7 @@ Environment variables read by `npm run build`:
 - Getting started: Introduction
 - Foundations: Colours, Typography, Spacing and layout, Icons, Design tokens
 - Components: overview + one page per component
-- Footer: Accessibility statement (draft with placeholders)
+- Footer: Accessibility statement
 
 ## Languages
 

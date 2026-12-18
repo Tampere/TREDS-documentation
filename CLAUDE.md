@@ -40,7 +40,7 @@ There is no ESLint or test setup.
 - `src/content/en/` is one flat folder. A component whose slug matches a Foundations page needs another file name, mapped in `src/content.ts` (component Typography uses `typography-component.mdx`).
 - MDX here has no GFM, so a Markdown pipe table renders as raw text. Build a small `'use client'` component in `src/docs-ui/` from TREDS `Table` parts instead (see `HeaderCollapseTable.tsx`). Wrap `<placeholder>`-style prose in backticks, or MDX parses it as JSX.
 - Probe any accessibility claim in a browser before writing it, and never copy one from a sibling component.
-- `accessibility.mdx` is a draft with placeholders, and it isn't publishable until the City has filled it in.
+- `accessibility.mdx` is the published accessibility statement.
 
 ## Verifying a change
 

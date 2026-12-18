@@ -28,7 +28,7 @@ export async function Example({
       <div className={scroll ? 'example-preview scroll' : 'example-preview'}>
         <Component />
       </div>
-      <CodeBlock>
+      <CodeBlock language="tsx">
         <div className="example-code" dangerouslySetInnerHTML={{ __html: html }} />
       </CodeBlock>
     </div>

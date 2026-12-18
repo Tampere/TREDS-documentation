@@ -1,7 +1,14 @@
+import { isValidElement } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { TextLink, Typography } from '@/treds';
 import { Prose } from '@/docs-ui/Prose';
 import { CodeBlock } from '@/docs-ui/CodeBlock';
+
+// Shiki's addLanguageClass puts `language-<name>` on the <code> inside each <pre>.
+function languageOf(code: unknown): string | undefined {
+  if (!isValidElement<{ className?: string }>(code)) return undefined;
+  return code.props.className?.match(/language-(\w+)/)?.[1];
+}
 
 // `id` comes from rehype-slug and feeds the "On this page" links. A heading that a link points
 // to takes focus, so following the link also moves a screen reader there; the h1 takes it after
@@ -27,7 +34,7 @@ const components: MDXComponents = {
   a: ({ href, children }) => <TextLink href={href}>{children}</TextLink>,
   ul: ({ children }) => <ul className="list">{children}</ul>,
   pre: (props) => (
-    <CodeBlock>
+    <CodeBlock language={languageOf(props.children)}>
       <pre {...props} />
     </CodeBlock>
   ),

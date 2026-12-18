@@ -45,6 +45,7 @@
   grid-template-columns: minmax(0, 1fr);
 }
 .doc {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 52rem) 13rem;
   gap: var(--space-lg);
@@ -63,7 +64,7 @@
   .doc {
     grid-template-columns: minmax(0, 52rem);
   }
-  .on-this-page {
+  .on-this-page-slot {
     display: none;
   }
 }
@@ -127,10 +128,21 @@
     overflow-y: auto;
   }
 }
+/* The nav sits inside the article in the DOM (see OnThisPage.tsx). The slot spans the whole
+   .doc height in the second grid column, so the nav can stay sticky within it. `left` follows
+   the first column, which shrinks below 52rem when the browser font size is larger. `.prose >`
+   outranks the prose rhythm, whose margin would push it down. */
+.prose > .on-this-page-slot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(min(52rem, 100% - 13rem - var(--space-lg)) + var(--space-lg));
+  width: 13rem;
+  margin: 0;
+}
 .on-this-page {
   position: sticky;
   top: var(--space-sm);
-  align-self: start;
 }
 .prev-next {
   display: flex;

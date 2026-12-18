@@ -126,7 +126,7 @@ export function ComponentChanges({
   const issueSearch = `${repoUrl}/issues?q=${encodeURIComponent(`is:issue is:open in:title ${name}`)}`;
   return (
     <>
-      <Typography variant="h2" id={changesId[lang]}>
+      <Typography variant="h2" id={changesId[lang]} tabIndex={-1}>
         {t.changesTitle}
       </Typography>
       {own.length ? (
@@ -186,7 +186,7 @@ export function KnownIssues({
   if (!numbers.length) return null;
   return (
     <>
-      <Typography variant="h2" id="known-issues">
+      <Typography variant="h2" id="known-issues" tabIndex={-1}>
         {text[lang].knownIssues}
       </Typography>
       <ul className="list">

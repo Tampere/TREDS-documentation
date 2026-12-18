@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { AppHeader, Footer, SkipLink, ThemeProvider } from '@tampere/treds';
 import { dict, languages, type Lang } from '@/i18n';
 import { href, sections, slugFromPath } from '@/nav';
+import { RouteFocus } from '@/docs-ui/RouteFocus';
 import { Sidebar } from '@/docs-ui/Sidebar';
 import { tokenVars } from '@/docs-ui/tokenVars';
 
@@ -19,6 +20,7 @@ export function SiteChrome({ lang, children }: { lang: Lang; children: ReactNode
   return (
     <ThemeProvider>
       <div className="docs-root" style={tokenVars}>
+        <RouteFocus />
         <SkipLink>{t.skipLink}</SkipLink>
         <AppHeader
           siteName={t.siteName}

@@ -3,21 +3,23 @@ import { TextLink, Typography } from '@/treds';
 import { Prose } from '@/docs-ui/Prose';
 import { CodeBlock } from '@/docs-ui/CodeBlock';
 
-// `id` comes from rehype-slug and feeds the "On this page" links.
+// `id` comes from rehype-slug and feeds the "On this page" links. A heading that a link points
+// to takes focus, so following the link also moves a screen reader there; the h1 takes it after
+// a page change (RouteFocus).
 const components: MDXComponents = {
   wrapper: ({ children }) => <Prose>{children}</Prose>,
   h1: ({ children, id }) => (
-    <Typography variant="h1" id={id}>
+    <Typography variant="h1" id={id} tabIndex={-1}>
       {children}
     </Typography>
   ),
   h2: ({ children, id }) => (
-    <Typography variant="h2" id={id}>
+    <Typography variant="h2" id={id} tabIndex={id ? -1 : undefined}>
       {children}
     </Typography>
   ),
   h3: ({ children, id }) => (
-    <Typography variant="h3" id={id}>
+    <Typography variant="h3" id={id} tabIndex={id ? -1 : undefined}>
       {children}
     </Typography>
   ),

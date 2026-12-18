@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import {
   Pagination,
   Table,
@@ -10,6 +10,8 @@ import {
   TableHeader,
   TableHeaderCell,
   TableRow,
+  Typography,
+  vars,
 } from '@tampere/treds';
 
 const permits = Array.from({ length: 9 }, (_, i) => ({
@@ -21,11 +23,29 @@ const pageCount = Math.ceil(permits.length / pageSize);
 
 export default function WithPagination() {
   const [page, setPage] = useState(0);
+  const headingId = useId();
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  // TableHeader's title can't take focus, so the page number lives in a heading that can.
+  function changePage(index: number) {
+    setPage(index);
+    heading.current?.focus();
+  }
 
   return (
-    <div style={{ width: '100%' }}>
-      <Table>
-        <TableHeader title={`Parking permits, page ${page + 1} of ${pageCount}`}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: vars.primitives.spacing['2'],
+        width: '100%',
+      }}
+    >
+      <Typography variant="h4" component="h4" id={headingId} ref={heading} tabIndex={-1}>
+        Parking permits, page {page + 1} of {pageCount}
+      </Typography>
+      <Table aria-labelledby={headingId}>
+        <TableHeader>
           <TableRow>
             <TableHeaderCell scope="col">ID</TableHeaderCell>
             <TableHeaderCell scope="col">Status</TableHeaderCell>
@@ -44,7 +64,7 @@ export default function WithPagination() {
         <Pagination
           pageCount={pageCount}
           activePageIndex={page}
-          onPageChange={setPage}
+          onPageChange={changePage}
           getAriaLabelForButton={(index) => `Page ${index + 1} of ${pageCount}`}
           leftButtonLabel="Previous page"
           rightButtonLabel="Next page"

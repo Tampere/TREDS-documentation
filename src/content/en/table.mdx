@@ -35,7 +35,7 @@ Use a table when the items share the same attributes and the user compares them,
 
 ### Structure and title
 
-Table is made of parts that match the HTML table elements: `Table`, `TableHeader` (`<thead>`), `TableBody` (`<tbody>`), `TableRow` (`<tr>`), `TableHeaderCell` (`<th>`) and `TableCell` (`<td>`). The `title` of `TableHeader` is shown above the table as a `<caption>` and is the table's name, as in the example at the top of the page. If a heading already sits above the table, name the table with `aria-label` on `Table`.
+Table is made of parts that match the HTML table elements: `Table`, `TableHeader` (`<thead>`), `TableBody` (`<tbody>`), `TableRow` (`<tr>`), `TableHeaderCell` (`<th>`) and `TableCell` (`<td>`). The `title` of `TableHeader` is shown above the table as a `<caption>` and is the table's name, as in the example at the top of the page. If a heading already sits above the table, give it an `id` and name the table with `aria-labelledby` on `Table`, so the name and the heading can't drift apart.
 
 ### Wide table
 
@@ -45,7 +45,7 @@ Table doesn't scroll itself. A wide table overflows the page, so wrap it in a sc
 
 ### Pagination
 
-A long table can be split into pages with <ComponentRef name="Pagination" lang="en" />. Put it after the table in a `TableFooter` with `variant="div"`. State the page number in the table's title, and move focus when the page changes, as the <ComponentRef name="Pagination" lang="en">Pagination page</ComponentRef> explains.
+A long table can be split into pages with <ComponentRef name="Pagination" lang="en" />. Put it after the table in a `TableFooter` with `variant="div"`. State the page number in a heading above the table and name the table with it (`aria-labelledby`). When the page changes, move focus to the heading, as the <ComponentRef name="Pagination" lang="en">Pagination page</ComponentRef> explains.
 
 <Example name="table/WithPagination" lang="en" />
 

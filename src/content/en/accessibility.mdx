@@ -1,25 +1,59 @@
 # Accessibility statement
 
-> **Draft.** This shows the structure only. The site owner fills in the bracketed parts before publishing, and compliance is stated on the basis of an assessment.
+The City of Tampere aims to ensure the accessibility of its websites in accordance with the [Act on the Provision of Digital Services 306/2019](https://www.finlex.fi/fi/lainsaadanto/2019/306).
 
-This accessibility statement applies to the City of Tampere design system documentation (TREDS). It is based on the Finnish Act on the Provision of Digital Services (306/2019).
+This accessibility statement applies to the City of Tampere design system documentation (TREDS).
 
-## Compliance status
+## Preparation and updating of this accessibility statement
 
-The site [fully / partially] meets the WCAG 2.1 level AA requirements.
+This statement was prepared on 4.12.2026.
 
-## Non-accessible content
+The accessibility of the service has been assessed by an external accessibility consultancy. The assessment was carried out against the WCAG 2.2 Level AA requirements and the requirements of the EN 301 549 standard.
 
-[A list of known issues, or a statement that none have been found.]
+## Accessibility status of the digital service
 
-## Preparation of this statement
+The Tampere Design System website largely complies with the accessibility requirements of the Act on the Provision of Digital Services. The identified accessibility issues are described below.
 
-This statement was prepared on [date]. The assessment is based on [a self-assessment / an assessment by a third party].
+### Content or functionality with accessibility issues
 
-## Feedback
+#### Programmatic structure and screen reader use
 
-If you notice an accessibility problem on this site, please report it: [contact].
+**Text alternatives:** The logo link does not tell where it leads. Screen reader users cannot know that the link goes to the home page. Decorative images in the breadcrumb are not hidden from screen readers. (WCAG 1.1.1, 2.4.4)
 
-## Enforcement
+**Headings:** The text "On the page" looks like a heading but is not marked as one. This affects screen reader users who navigate by headings. (WCAG 1.3.1)
 
-If you are not satisfied with the reply, you can notify the Regional State Administrative Agency for Southern Finland. More information: [saavutettavuusvaatimukset.fi](https://www.saavutettavuusvaatimukset.fi/en).
+**Visually hidden text:** A confirmation message for screen readers remains on the page as visually hidden text after an icon is copied or downloaded. Screen reader users may find it later and be confused. (WCAG 1.3.2)
+
+**Language of parts:** While the page language is English, the skip link is in Finnish. The language of the skip link is not marked up programmatically so screen readers may pronounce it incorrectly. (WCAG 3.1.2)
+
+**Focus not obscured:** When the keyboard users tab past the last item in a menu, the menu stays open. Focus moves to an element behind the menu that is not visible. (WCAG 2.4.11)
+
+**Code snippets:** Code snippets can be reached with the keyboard, but they have no role or name. When a screen reader reaches a code snippet, it reads the entire content as one continuous block of text. (WCAG 4.1.2)
+
+**LinkBox:** Screen reader reads only the heading of the link box. The text after the heading is not read, so screen reader users miss the additional information. (WCAG 2.4.4)
+
+**Lists:** Some groups of items that visually appear as lists are not marked up as lists programmatically. (WCAG 1.3.1)
+
+**Tables:** Some tables have a column with example images. The images are either not hidden from screen readers or have unclear text alternatives. (WCAG 1.1.1, 1.3.1)
+
+#### Keyboard access and navigation
+
+**Focus order:** “On this page” anchor links are presented after the page content when navigating with a keyboard. In addition, keyboard or screen reader focus is not always moved to the correct location after an action has been completed. (WCAG 1.3.2, 2.4.3)
+
+## Feedback and contact information
+
+We welcome feedback on the accessibility of this service. You may use this feedback process to request information or content in an accessible format where the accessibility requirements are not fully met. We will respond to your request within two weeks of receiving it.
+
+You can contact us by email at [treds@tampere.fi](mailto:treds@tampere.fi).
+
+## Supervisory authority
+
+If you notice accessibility problems on the site, please reach out to the site administrator first. You will receive a response within 14 days. If you are not satisfied with the response you receive, or if you do not receive a response at all within two weeks, you can report it to Traficom. The [Traficom page](https://saavutettavuusvaatimukset.fi/en/rights-user-service) explains exactly how to make a complaint and how to deal with it.
+
+### Supervisory authority contact information
+
+Finnish Transport and Communications Agency Traficom\
+Unit for Digital Accessibility Supervision\
+[www.saavutettavuusvaatimukset.fi](https://www.saavutettavuusvaatimukset.fi)\
+[saavutettavuus@traficom.fi](mailto:saavutettavuus@traficom.fi)\
+phone number (switch): 029 534 5000

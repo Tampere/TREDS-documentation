@@ -63,7 +63,6 @@ export function SemanticColors({ group, lang }: { group: keyof typeof colorGroup
             <TableHeaderCell scope="col">
               {l.token} (<code>vars.theme.…</code>)
             </TableHeaderCell>
-            <TableHeaderCell scope="col" aria-label="Swatch" />
             <TableHeaderCell scope="col">{l.use}</TableHeaderCell>
             <TableHeaderCell scope="col">{l.value}</TableHeaderCell>
             <TableHeaderCell scope="col">{l.onWhite}</TableHeaderCell>
@@ -77,11 +76,9 @@ export function SemanticColors({ group, lang }: { group: keyof typeof colorGroup
                 <TableHeaderCell scope="row">
                   <code>{path}</code>
                 </TableHeaderCell>
-                <TableCell>
-                  <span className="swatch-dot" style={{ background: hex }} />
-                </TableCell>
                 <TableCell>{colorUsage[path]?.[lang] ?? '–'}</TableCell>
                 <TableCell>
+                  <span className="swatch-dot" style={{ background: hex }} aria-hidden="true" />{' '}
                   <code>{hex}</code>
                   <br />
                   <code>{primitiveName.get(hex.toLowerCase()) ?? ''}</code>

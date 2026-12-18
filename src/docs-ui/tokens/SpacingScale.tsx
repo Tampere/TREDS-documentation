@@ -8,7 +8,6 @@ import {
   TableHeaderCell,
   TableRow,
   breakpoint,
-  vars,
 } from '@tampere/treds';
 import type { Lang } from '@/i18n';
 import { bpKeys, toPx } from './utils';
@@ -32,7 +31,6 @@ export function SpacingScale({ lang }: { lang: Lang }) {
                 {bp}
               </TableHeaderCell>
             ))}
-            <TableHeaderCell scope="col" aria-label="Size at xl" />
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -44,15 +42,6 @@ export function SpacingScale({ lang }: { lang: Lang }) {
               {bpKeys.map((bp) => (
                 <TableCell key={bp}>{toPx(breakpoint[bp].spacing[s])}</TableCell>
               ))}
-              <TableCell>
-                <span
-                  className="spacing-bar"
-                  style={{
-                    width: breakpoint.xl.spacing[s],
-                    background: vars.brand.blue.main,
-                  }}
-                />
-              </TableCell>
             </TableRow>
           ))}
         </TableBody>

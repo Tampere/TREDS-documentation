@@ -368,7 +368,11 @@ pre {
   margin-bottom: var(--space-xs);
   text-transform: capitalize;
 }
+/* The swatch lists carry role="list": Safari drops the list role when list-style is none. */
 .swatches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
   gap: var(--space-sm);
@@ -390,10 +394,6 @@ pre {
   height: 1.5rem;
   border: var(--border);
   vertical-align: middle;
-}
-.spacing-bar {
-  display: inline-block;
-  height: 0.75rem;
 }
 .contrast-sample {
   display: inline-block;

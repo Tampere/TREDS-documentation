@@ -11,29 +11,30 @@ export function ColorPalette() {
           <Typography variant="h5" component="h3" className="palette-title">
             {group}
           </Typography>
-          <div className="swatches">
+          <ul className="swatches" role="list">
             {Object.entries(stops)
               .filter(([, hex]) => isHex(hex))
               .map(([stop, hex]) => (
                 <Swatch key={stop} label={stop} hex={hex as string} />
               ))}
-          </div>
+          </ul>
         </section>
       ))}
     </div>
   );
 }
 
+// An <li>, so each colour's name, value and contrast are read as one item of its group.
 export function Swatch({ label, hex }: { label: string; hex: string }) {
   const onWhite = contrast(hex, '#ffffff');
   return (
-    <div className="swatch">
+    <li className="swatch">
       <div className="swatch-chip" style={{ background: hex }} />
       <Typography variant="caption" component="span" className="swatch-label">
         <code>{label}</code>
         <span>{hex}</span>
         <span title="Contrast against white">{onWhite.toFixed(2)}:1</span>
       </Typography>
-    </div>
+    </li>
   );
 }

@@ -107,7 +107,11 @@ export function ThemeTokens({ lang }: { lang: Lang }) {
               <TableCell>
                 {isHex(value) && (
                   <>
-                    <span className="swatch-dot" style={{ background: value }} />{' '}
+                    <span
+                      className="swatch-dot"
+                      style={{ background: value }}
+                      aria-hidden="true"
+                    />{' '}
                   </>
                 )}
                 <code>{display(value)}</code>

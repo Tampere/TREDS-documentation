@@ -53,7 +53,7 @@ export function LatestRelease({ lang }: { lang: Lang }) {
   );
   return (
     <>
-      <Typography variant="h2" id="whats-new">
+      <Typography variant="h2" id="whats-new" tabIndex={-1}>
         {t.whatsNew}
       </Typography>
       <Typography variant="p1">

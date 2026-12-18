@@ -88,7 +88,9 @@ export async function ComponentStub({ name, lang }: { name: string; lang: Lang }
   const props = await readProps(name);
   return (
     <Prose>
-      <Typography variant="h1">{name}</Typography>
+      <Typography variant="h1" tabIndex={-1}>
+        {name}
+      </Typography>
       <ComponentBadges name={name} lang={lang} stub />
       <Typography variant="p1">{findComponent(name).description[lang]}</Typography>
       <ComponentLinks name={name} lang={lang} />
@@ -97,7 +99,7 @@ export async function ComponentStub({ name, lang }: { name: string; lang: Lang }
           {t.stubNote} <StorybookLink name={name} lang={lang} />.
         </Typography>
       </blockquote>
-      <Typography variant="h2" id="api">
+      <Typography variant="h2" id="api" tabIndex={-1}>
         API
       </Typography>
       {props.length ? (
@@ -121,14 +123,16 @@ export async function ComponentOverview({ lang }: { lang: Lang }) {
   const anyStub = components.some((c) => !content[componentSlug(c.name)]);
   return (
     <Prose>
-      <Typography variant="h1">{t.overviewTitle}</Typography>
+      <Typography variant="h1" tabIndex={-1}>
+        {t.overviewTitle}
+      </Typography>
       <Typography variant="p1">
         {t.overviewIntro}
         {anyStub && ` ${t.overviewStubs}`}
       </Typography>
       {Object.entries(groups).map(([id, group]) => (
         <Fragment key={id}>
-          <Typography variant="h2" id={id}>
+          <Typography variant="h2" id={id} tabIndex={-1}>
             {group[lang]}
           </Typography>
           <div className="overview-grid">
@@ -166,7 +170,9 @@ export async function FoundationsOverview({ lang }: { lang: Lang }) {
     sections.find((s) => s.id === 'foundations')?.pages.filter((p) => content[p.slug]) ?? [];
   return (
     <Prose>
-      <Typography variant="h1">{t.foundationsTitle}</Typography>
+      <Typography variant="h1" tabIndex={-1}>
+        {t.foundationsTitle}
+      </Typography>
       <Typography variant="p1">{t.foundationsIntro}</Typography>
       <div className="overview-grid">
         {pages.map((p) => (

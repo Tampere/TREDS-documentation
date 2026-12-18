@@ -4,7 +4,14 @@ import createMDX from '@next/mdx';
 // Plugins by package name: Turbopack needs serializable MDX options.
 const withMDX = createMDX({
   options: {
-    rehypePlugins: [['rehype-slug'], ['@shikijs/rehype', { theme: 'github-light-high-contrast' }]],
+    rehypePlugins: [
+      ['rehype-slug'],
+      [
+        '@shikijs/rehype',
+        // The language class names the code block for screen readers (CodeBlock.tsx).
+        { theme: 'github-light-high-contrast', addLanguageClass: true },
+      ],
+    ],
   },
 });
 

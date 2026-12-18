@@ -37,9 +37,9 @@ const headings = {
   en: { table: 'Text colour contrast against backgrounds', corner: 'Text \\ background' },
 };
 
-// WCAG 2.1 AA: 4.5:1 for normal text, 3:1 for large text (≥ 24px, or ≥ 18.66px bold).
+// WCAG 2.2 AA: 4.5:1 for normal text, 3:1 for large text (≥ 24px, or ≥ 18.66px bold).
 const verdicts = {
-  en: { pass: 'AA', large: 'large text only', fail: 'not for text' },
+  en: { pass: 'Pass', large: 'Pass for large text only', fail: 'Fail' },
 };
 
 function verdict(ratio: number, lang: Lang) {
@@ -80,7 +80,11 @@ export function ContrastMatrix({ lang }: { lang: Lang }) {
                 const v = verdict(ratio, lang);
                 return (
                   <TableCell key={bgName}>
-                    <span className="contrast-sample" style={{ color: fg, background: bg }}>
+                    <span
+                      className="contrast-sample"
+                      style={{ color: fg, background: bg }}
+                      aria-hidden="true"
+                    >
                       Aa
                     </span>{' '}
                     {/* aria-label on a plain span isn't announced; hidden text is. */}

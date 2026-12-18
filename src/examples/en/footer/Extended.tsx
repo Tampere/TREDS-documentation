@@ -7,7 +7,10 @@ export default function Extended() {
     <Footer
       copyrightText={`Copyright © City of Tampere ${new Date().getFullYear()}`}
       backToTopLabel="Back to top"
-      accessibilityStatement={{ label: 'Accessibility statement', href: '#accessibility' }}
+      accessibilityStatement={{
+        label: 'Accessibility statement',
+        href: '#accessibility-statement',
+      }}
       privacy={{ label: 'Privacy', href: '#privacy' }}
       columns={[
         <div key="contact">

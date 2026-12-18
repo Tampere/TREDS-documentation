@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ComponentType, type SVGProps } from 'react';
+import { useEffect, useState, type ComponentType, type SVGProps } from 'react';
 import * as treds from '@tampere/treds';
 import { TextField, Typography } from '@tampere/treds';
 import type { Lang } from '@/i18n';
@@ -35,6 +35,19 @@ export function IconGallery({ lang }: { lang: Lang }) {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('');
   const [openName, setOpenName] = useState<string | null>(null);
+
+  // A visually hidden message left in the page is found later, out of context.
+  useEffect(() => {
+    if (!status) return;
+    const timer = setTimeout(() => setStatus(''), 2000);
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  // Cleared first, so the same message twice in a row is still announced the second time.
+  function announce(message: string) {
+    setStatus('');
+    setTimeout(() => setStatus(message), 100);
+  }
   const q = query.trim().toLowerCase().replace(/\s+/g, '');
   const shown = icons.filter(([name]) => name.toLowerCase().includes(q));
 
@@ -59,7 +72,7 @@ export function IconGallery({ lang }: { lang: Lang }) {
             Icon={Icon}
             opened={openName === name}
             onOpenChange={(opened) => setOpenName(opened ? name : null)}
-            onStatus={setStatus}
+            onStatus={announce}
             labels={l.tile}
           />
         ))}

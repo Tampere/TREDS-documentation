@@ -19,7 +19,7 @@ export function SiteChrome({ lang, children }: { lang: Lang; children: ReactNode
   return (
     <ThemeProvider>
       <div className="docs-root" style={tokenVars}>
-        <SkipLink />
+        <SkipLink>{t.skipLink}</SkipLink>
         <AppHeader
           siteName={t.siteName}
           homeHref={href(lang, '')}

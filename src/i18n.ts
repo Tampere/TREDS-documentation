@@ -4,6 +4,7 @@ export type Lang = (typeof languages)[number];
 export const dict = {
   en: {
     siteName: 'Design System',
+    skipLink: 'Skip to main content',
     navAriaLabel: 'Main navigation',
     languagesAriaLabel: 'Language',
     menu: 'Menu',

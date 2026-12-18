@@ -49,6 +49,7 @@ The file input does not take part in a normal form submission: it has no `name` 
 - All built-in texts are Finnish, including the rejection messages. On an English page, pass `buttonLabel`, `placeholder`, `removeLabel`, `selectedCountLabel` and `rejectionMessage`, as the examples on this page do.
 - Use `error` for your own error message, for example when the upload to the server fails. It overrides the component's own rejection message.
 - When the file input is `disabled`, explain why in the help text. A disabled button can't be focused with the keyboard.
+- When a form is submitted with errors, move focus to the first invalid field in a short, simple form. In a complex form, move it to an error summary that links to each invalid field.
 
 ## API
 

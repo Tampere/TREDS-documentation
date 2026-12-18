@@ -56,7 +56,7 @@ The calendar's three buttons need names: `calendarButtonLabel`, `prevMonthLabel`
 - Put an example in the visible help text, like "For example 1.8.2026", because the placeholder disappears when the user types. The field already tells screen readers the date format.
 - The calendar is always in Finnish: the month names, the weekday abbreviations, the names screen readers read for the days and the announcement of a month change. Only the texts that have a prop can be translated. On an English page, pass all of them.
 - The field checks the typed date itself when the user leaves it. An invalid date, like 31.2.2026, shows the `invalidDateError` message and keeps the field's last valid value. A date outside the range shows `outOfRangeError`. `error` shows your own message, for example when a required date is missing, and overrides the field's own messages.
-- The error message is not announced when it appears. When a form is submitted with errors, move focus to the first invalid field or to an error summary.
+- The error message is not announced when it appears. When a form is submitted with errors, move focus to the first invalid field in a short, simple form. In a complex form, move it to an error summary that links to each invalid field.
 
 ## API
 

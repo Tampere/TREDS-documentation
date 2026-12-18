@@ -51,9 +51,9 @@ A long table can be split into pages with <ComponentRef name="Pagination" lang="
 
 ## Accessibility
 
-- Name the table with `title` or `aria-label`.
+- Name the table with `title` or `aria-label`. When a heading already sits above the table, give the heading an `id` and use `aria-labelledby` instead.
 - Give every header cell a `scope`: `col` for a column header and `row` for a row header.
-- Wrap a wide table in a scrollable element with `tabIndex={0}`, `role="region"` and a name, so it can be scrolled with the keyboard.
+- Wrap a wide table in a scrollable element with `tabIndex={0}`, `role="region"` and `aria-label`, so it can be scrolled with the keyboard. The scrollable wrapper needs a name of its own: the table's name doesn't name it.
 - Keep column headers short and unambiguous.
 - Don't leave cells empty. Write, for example, "Closed" or "No data".
 - Every row changes its background under the mouse, even though it can't be clicked. Don't let that mislead users: for example, don't write "click a row".

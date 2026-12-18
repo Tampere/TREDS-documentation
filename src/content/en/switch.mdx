@@ -46,6 +46,7 @@ Group related switches with <ComponentRef name="Fieldset" lang="en" />. The `leg
 - Always give `label`. If the visible label is elsewhere, give `ariaLabel`. Note the name: `ariaLabel`, not `aria-label`.
 - Write the label as the name of the setting, not an action: "Show open places only", not "Click to filter". Write it positively, so that "on" means what the label says.
 - Don't change the label with the state. The switch shows the state itself.
+- Focusing a switch or changing its state must not change the context: don't move focus or open another page.
 - If the switch changes content elsewhere on the page, tell screen reader users, for example with the number of results in a `role="status"` region.
 
 ## API

@@ -54,7 +54,7 @@ Use a chip when the user filters or narrows content by selecting one or more opt
 - Group related filter chips with <ComponentRef name="Fieldset" lang="en" /> so the group has a name screen readers announce, such as "Show on map".
 - Name the remove button after the tag: "Remove Hervanta", not a bare "Remove". Each `removeLabel` is unique, so the remove buttons can be told apart.
 - When a tag is removed, move focus somewhere sensible, such as the next tag or the search field. Otherwise focus is lost with the removed button.
-- If a selection changes the results on the page, announce the change to screen readers, for example the number of results in a live region.
+- If a selection changes the results on the page, announce the change, for example the number of results, in a `role="status"` region. The region must be on the page before the change, and only its content changes, as in the [LoadingSpinner example](/en/components/loading-spinner/#loading-state-for-screen-readers). If the message is visually hidden, clear it after a few seconds.
 
 ## API
 

@@ -54,7 +54,8 @@ When the selection is in state, pass `value` and `onChange`. Note that `onChange
 
 - Always give a visible `inputLabel`. Keep it short and say what is chosen: "District", not "Choose a district from the list".
 - Set `clearButtonLabel`, `expandButtonLabel` and `collapseButtonLabel`, so the buttons have names.
-- In the `error` message, say what the user needs to do.
+- In the `error` message, say what the user needs to do. When a form is submitted with errors, move focus to the first invalid field in a short, simple form. In a complex form, move it to an error summary that links to each invalid field.
+- Focusing the select or choosing an option must not change the context: don't move focus or open another page.
 
 ## API
 

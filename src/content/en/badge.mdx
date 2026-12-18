@@ -55,7 +55,7 @@ When the text doesn't state the status itself, `statusLabel` reads the status na
 - Use the same text for the same status throughout the service.
 - On pages in languages other than Finnish, give `statusLabel` as a string in the page language.
 - Mark your own icon as decorative with the `aria-hidden` attribute.
-- If the status changes on the page as a result of a user action, the badge doesn't announce the change. Announce it separately, for example in a live region.
+- If the status changes on the page as a result of a user action, the badge doesn't announce the change. Announce it separately in a `role="status"` region. The region must be on the page before the change, and only its content changes, as in the [LoadingSpinner example](/en/components/loading-spinner/#loading-state-for-screen-readers). If the message is visually hidden, clear it after a few seconds.
 
 ## API
 

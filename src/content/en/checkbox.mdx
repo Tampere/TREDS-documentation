@@ -49,8 +49,9 @@ Group related checkboxes with <ComponentRef name="Fieldset" lang="en" />, as in 
 - Phrase the group's `legend` as a question that the options answer, and order the options logically, for example alphabetically or from most to least common.
 - Group related checkboxes with Fieldset, so the group has a name screen readers announce.
 - `error` colours the checkbox and sets `aria-invalid`, but shows no message. Give the group an error message with Fieldset's `error` prop.
-- When a form is submitted with errors, move focus to the first invalid field or to an error summary.
-- If at least one option in a group must be selected, check it yourself: native `required` requires each checkbox separately. Mark the group with Fieldset's `showRequiredMarker` prop and state the requirement with `helperText`.
+- When a form is submitted with errors, move focus to the first invalid field in a short, simple form. In a complex form, move it to an error summary that links to each invalid field.
+- If at least one option in a group must be selected, check it yourself: native `required` requires each checkbox separately. Mark the group with Fieldset's `showRequiredMarker` prop and state the requirement with `helperText`, for example "Select at least one option".
+- Focusing a checkbox or changing its state must not change the context: don't move focus or open another page.
 - A disabled checkbox can't be focused with the keyboard, so explain elsewhere why the choice isn't available.
 - Derive a "select all" checkbox's `checked` and `indeterminate` from the options below, so the state screen readers announce is correct.
 

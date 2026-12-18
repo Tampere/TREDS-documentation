@@ -48,7 +48,7 @@ Use a text area when the answer can run to several sentences or paragraphs, for 
 - Use `helperText` to say what kind of answer you expect and what it must not include, for example a personal identity code.
 - If the length is limited, for example with `maxLength`, give the limit in the helper text. The browser stops input at the limit without saying so, and the component doesn't show a character counter.
 - Don't use placeholder text (`placeholder`) instead of a hint. It disappears when the user starts typing.
-- In the `error` message, say what is wrong and how to fix it. It is not announced when it appears, so when a form is submitted with errors, move focus to the first invalid field or to an error summary.
+- In the `error` message, say what is wrong and how to fix it. It is not announced when it appears. When a form is submitted with errors, move focus to the first invalid field in a short, simple form. In a complex form, move it to an error summary that links to each invalid field.
 
 ## API
 

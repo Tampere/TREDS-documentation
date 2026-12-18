@@ -57,7 +57,7 @@ When you ask for a point in time, use two fields side by side and group them wit
 - The built-in error messages and the clear button's name are Finnish. On an English page, pass `clearButtonLabel` and the three error props.
 - The field checks three things itself: whether part of the time is missing (for example the minutes), whether the time is within the range and whether it fits the step. The messages can be changed with `invalidTimeError`, `outOfRangeError` and `stepMismatchError`.
 - `error` shows your own error message and overrides the field's own messages. When there is no error, pass `undefined`, not an empty string: an empty string also overrides the field's own messages.
-- The error message is not announced when it appears. When a form is submitted with errors, move focus to the first invalid field or to an error summary.
+- The error message is not announced when it appears. When a form is submitted with errors, move focus to the first invalid field in a short, simple form. In a complex form, move it to an error summary that links to each invalid field.
 
 ## API
 

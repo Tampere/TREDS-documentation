@@ -8,7 +8,7 @@ If this repo is checked out inside a Tampere-design-system clone, that repo's CL
 
 The documentation site for TREDS (`@tampere/treds`), a Next.js static export (`out/`). It is hosted on the City of Tampere's Azure at https://treds.tampere.fi. The library lives in [Tampere/Tampere-design-system](https://github.com/Tampere/Tampere-design-system).
 
-The site is built on the **published package**, never the library's source, so it tests what consumers actually install: TREDS #177 (the dist has no `'use client'`) only shows up there. A bug you hit here is usually a library bug: file it in the TREDS repo rather than working around it silently.
+The site is built on the **published package**, never the library's source, so it tests what consumers actually install: TREDS #177 (the dist had no `'use client'` before 1.0.2) only showed up there. A bug you hit here is usually a library bug: file it in the TREDS repo rather than working around it silently.
 
 ## Commands
 
@@ -26,7 +26,7 @@ There is no ESLint or test setup.
 ## Rules
 
 - **Never hand-write a props table.** Tables come from the package's `dist/index.d.ts` via `scripts/props.mjs`. If a component's props can't be read, link to Storybook instead.
-- **Server Components import TREDS components from `@/treds`** (`src/treds.ts`), not `@tampere/treds` (#177). That file is a client boundary with an explicit export list, so it only passes components through. Files that need TREDS values (`vars`, tokens) import `@tampere/treds` directly and are `'use client'` files, or modules imported only by them (`tokenVars.ts`). Every example file in `src/examples/` does too, because its source is what readers copy.
+- **Server Components import TREDS components from `@/treds`** (`src/treds.ts`), not `@tampere/treds`. TREDS has been a client boundary itself since 1.0.2 (#177), but the imports haven't been switched over. That file is a client boundary with an explicit export list, so it only passes components through. Files that need TREDS values (`vars`, tokens) import `@tampere/treds` directly and are `'use client'` files, or modules imported only by them (`tokenVars.ts`). Every example file in `src/examples/` does too, because its source is what readers copy.
 - **No literal design values.** In TSX, use `vars` from the package. TREDS's CSS variable names are hashed (#180), so `globals.css` uses the stable custom properties from `src/docs-ui/tokenVars.ts`: add one there if you need it. Breakpoints stay literal because media queries can't use `var()`, and so do column and max widths, which TREDS has no token for. For any other value without a token, file a library issue; never edit the library's token files from here.
 - **Never copy a token value (colour, size, spacing) into content.** Foundations tables render it from the package's token exports.
 - Write comments that carry the non-obvious why, as `src/treds.ts` and `tokenVars.ts` do.

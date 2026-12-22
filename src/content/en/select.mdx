@@ -52,8 +52,8 @@ When the selection is in state, pass `value` and `onChange`. Note that `onChange
 
 ## Accessibility
 
-- Always give a visible `inputLabel`. Keep it short and say what is chosen: "District", not "Choose a district from the list".
-- Set `clearButtonLabel`, `expandButtonLabel` and `collapseButtonLabel`, so the buttons have names.
+- Always give a visible `inputLabel`. If that isn't possible, give the field an `aria-label`. Keep the label short and say what is chosen: "District", not "Choose a district from the list".
+- The buttons' names are Finnish by default. In a service that isn't in Finnish, set `clearButtonLabel`, `expandButtonLabel` and `collapseButtonLabel`.
 - In the `error` message, say what the user needs to do.
 
 ## API

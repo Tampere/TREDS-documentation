@@ -46,7 +46,7 @@ Use a text field when the user types a short, single-line answer that can't be c
 
 ### Clear button
 
-`showClearButton` shows a clear button while the field has text. When the field's value is in state (`value`), clear it in `onClearButtonClick`. Return focus to the field at the same time, because the button disappears once the field is empty.
+`showClearButton` shows a clear button while the field has text. When the field's value is in state (`value`), clear it in `onClearButtonClick`.
 
 <Example name="text-field/ClearButton" lang="en" />
 
@@ -58,18 +58,12 @@ Use a text field when the user types a short, single-line answer that can't be c
 - Mark required fields consistently across the form.
 - Before you use `disabled`, consider showing the information as plain text instead, because a disabled field can't be reached with the keyboard.
 - Set `type` and `autoComplete` on personal data such as name, email and phone number, so the browser can fill them in.
-- Always set `clearButtonLabel` when you use `showClearButton`, because the button has no default name.
-- Return focus to the field when the clear button is pressed. Otherwise focus is lost to the top of the page along with the button.
+- The clear button's name is "Tyhjennä kenttä" by default. In a service that isn't in Finnish, or when a form has several clear buttons, set `clearButtonLabel`, for example "Clear street address".
 - An error message doesn't announce itself when it appears. When a form is submitted with errors, move focus to the first invalid field or to an error summary.
 
 ## API
 
-<PropsTable
-  props={textFieldProps}
-  label="TextField props"
-  lang="en"
-  overrides={{ clearButtonLabel: { requiredWhen: '`showClearButton` is set' } }}
-/>
+<PropsTable props={textFieldProps} label="TextField props" lang="en" />
 
 Mantine's `TextInput` props such as `value`, `onChange`, `type`, `autoComplete`, `required`, `disabled` and `placeholder` are also supported.
 

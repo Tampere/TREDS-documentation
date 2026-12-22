@@ -21,6 +21,11 @@ const components: MDXComponents = {
       {children}
     </Typography>
   ),
+  h4: ({ children, id }) => (
+    <Typography variant="h4" id={id}>
+      {children}
+    </Typography>
+  ),
   p: ({ children }) => <Typography variant="p1">{children}</Typography>,
   a: ({ href, children }) => <TextLink href={href}>{children}</TextLink>,
   ul: ({ children }) => <ul className="list">{children}</ul>,

@@ -32,7 +32,16 @@ const DEFAULTS = {
   },
   Badge: { inverted: 'false', showIcon: 'false' },
   Chip: { disabled: 'false' },
-  TextField: { showSearchIcon: 'false', showClearButton: 'false' },
+  TextField: {
+    showSearchIcon: 'false',
+    showClearButton: 'false',
+    clearButtonLabel: "'Tyhjennä kenttä'",
+  },
+  Select: {
+    clearButtonLabel: "'Tyhjennä valinta'",
+    expandButtonLabel: "'Näytä vaihtoehdot'",
+    collapseButtonLabel: "'Piilota vaihtoehdot'",
+  },
   Breadcrumbs: { ariaLabel: "'Murupolku'" },
   NavigationLink: { isSelected: 'false', variant: "'default'", size: "'md'" },
   SkipLink: { href: "'#main-content'", children: "'Hyppää pääsisältöön'" },

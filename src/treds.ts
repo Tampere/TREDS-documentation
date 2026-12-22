@@ -1,7 +1,7 @@
 'use client';
 
-// TREDS 1.0.1's dist has no 'use client' directive, so importing it from a Server
-// Component crashes (createContext is not a function). This file is the client boundary.
+// Client boundary for Server Components. TREDS's own dist is one too since 1.0.2 (#177), so
+// this file is no longer strictly needed.
 // `export *` is not allowed across a client boundary, hence the explicit list.
 export {
   Accordion,

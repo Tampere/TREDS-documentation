@@ -6,9 +6,9 @@ If this repo is checked out inside a Tampere-design-system clone, that repo's CL
 
 ## What this repo is
 
-The documentation site for TREDS (`@tampere/treds`), a Next.js static export (`out/`). It is to be hosted on the City of Tampere's Azure. The library lives in [Tampere/Tampere-design-system](https://github.com/Tampere/Tampere-design-system).
+The documentation site for TREDS (`@tampere/treds`), a Next.js static export (`out/`). It is hosted on the City of Tampere's Azure at https://treds.tampere.fi. The library lives in [Tampere/Tampere-design-system](https://github.com/Tampere/Tampere-design-system).
 
-The site is built on the **published package**, never the library's source, so it tests what consumers actually install: TREDS #177 (the dist has no `'use client'`) only shows up there. A bug you hit here is usually a library bug: file it in the TREDS repo rather than working around it silently.
+The site is built on the **published package**, never the library's source, so it tests what consumers actually install: TREDS #177 (the dist had no `'use client'` before 1.0.2) only showed up there. A bug you hit here is usually a library bug: file it in the TREDS repo rather than working around it silently.
 
 ## Commands
 
@@ -26,10 +26,11 @@ There is no ESLint or test setup.
 ## Rules
 
 - **Never hand-write a props table.** Tables come from the package's `dist/index.d.ts` via `scripts/props.mjs`. If a component's props can't be read, link to Storybook instead.
-- **Server Components import TREDS components from `@/treds`** (`src/treds.ts`), not `@tampere/treds` (#177). That file is a client boundary with an explicit export list, so it only passes components through. Files that need TREDS values (`vars`, tokens) import `@tampere/treds` directly and are `'use client'` files, or modules imported only by them (`tokenVars.ts`). Every example file in `src/examples/` does too, because its source is what readers copy.
+- **Server Components import TREDS components from `@/treds`** (`src/treds.ts`), not `@tampere/treds`. TREDS has been a client boundary itself since 1.0.2 (#177), but the imports haven't been switched over. That file is a client boundary with an explicit export list, so it only passes components through. Files that need TREDS values (`vars`, tokens) import `@tampere/treds` directly and are `'use client'` files, or modules imported only by them (`tokenVars.ts`). Every example file in `src/examples/` does too, because its source is what readers copy.
 - **No literal design values.** In TSX, use `vars` from the package. TREDS's CSS variable names are hashed (#180), so `globals.css` uses the stable custom properties from `src/docs-ui/tokenVars.ts`: add one there if you need it. Breakpoints stay literal because media queries can't use `var()`, and so do column and max widths, which TREDS has no token for. For any other value without a token, file a library issue; never edit the library's token files from here.
 - **Never copy a token value (colour, size, spacing) into content.** Foundations tables render it from the package's token exports.
 - Write comments that carry the non-obvious why, as `src/treds.ts` and `tokenVars.ts` do.
+- `AGENTS.md` is managed by `next dev`: commit its changes as they come, and don't turn it off, since `experimental.agentUpgrade: false` also silences Next's security warnings. Upgrade Next.js only in its own PR.
 
 ## Writing content
 
@@ -39,7 +40,7 @@ There is no ESLint or test setup.
 - `src/content/en/` is one flat folder. A component whose slug matches a Foundations page needs another file name, mapped in `src/content.ts` (component Typography uses `typography-component.mdx`).
 - MDX here has no GFM, so a Markdown pipe table renders as raw text. Build a small `'use client'` component in `src/docs-ui/` from TREDS `Table` parts instead (see `HeaderCollapseTable.tsx`). Wrap `<placeholder>`-style prose in backticks, or MDX parses it as JSX.
 - Probe any accessibility claim in a browser before writing it, and never copy one from a sibling component.
-- `accessibility.mdx` is a draft with placeholders, and it isn't publishable until the City has filled it in.
+- `accessibility.mdx` is the published accessibility statement.
 
 ## Verifying a change
 
@@ -53,7 +54,7 @@ Before opening a PR:
 
 Start as soon as the TREDS release PR (`chore/release-vX.Y.Z`) is open, not after publishing. The docs build is the release candidate's acceptance test, and a published version can't be withdrawn from GitHub Packages, so the release PR isn't merged until this repo's PR builds.
 
-**Prepare, on a `chore/treds-vX.Y.Z` branch, while the release PR is open:**
+**Prepare, on a `chore/treds-vX.Y.Z` branch off the open release branch (see [Releasing the site](#releasing-the-site)), while the release PR is open:**
 
 1. Build the tarball from the release branch's head, since the library has no `prepack` and packs whatever `dist/` is on disk. In a clean checkout of that commit: `npm ci && npm run build && npm pack`.
 2. Replace the tarball in `vendor/`, then update `@tampere/treds` in `package.json` and the tarball name in the README.
@@ -65,11 +66,22 @@ Start as soon as the TREDS release PR (`chore/release-vX.Y.Z`) is open, not afte
 **Finish, after the GitHub Release and the publish run:**
 
 7. Pack the `vX.Y.Z` tag the same way and compare it with the vendored tarball (`diff -r` of the two extracted `package/` folders). If they differ, replace the vendored one and rebuild.
-8. Run `npm run build` without `TREDS_CHANGELOG`, so the history comes from the tag, then mark the PR ready and merge it.
+8. Run `npm run build` without `TREDS_CHANGELOG`, so the history comes from the tag, then mark the PR ready and merge it into the release branch.
+
+## Releasing the site
+
+The Azure pipeline polls `main` hourly and deploys every new merge to a dev environment, and a City employee approves each promotion to production. So `main` only takes whole releases, never single changes.
+
+- There is one open release branch at a time, named `release/v<TREDS version>-docs.<N>`, e.g. `release/v1.0.1-docs.1`, where N counts the site releases on that TREDS version. If a TREDS update lands on it, rename the branch to the new version and `docs.1`; GitHub retargets its open PRs.
+- Branch every change off the release branch and open its PR against it, not `main`.
+- When the release is ready, open one PR from the release branch to `main` and merge it with a merge commit. List every issue the release fixes in that PR's description as `Closes #N`: the keyword only closes issues when a PR merges into `main`, so it does nothing in PRs against the release branch.
+- Before merging the release PR, retarget any PR that isn't ready to the next release branch. Merged branches are deleted automatically, and GitHub then retargets their open PRs to `main`.
+- A fix that can't wait for the release goes in its own PR against `main`. Then merge `main` into the release branch.
+- Dependabot's security PRs always target `main`, so don't merge them by default: make the fix in a PR against the release branch, and Dependabot closes its PR once the release reaches `main`. Merge one directly only if it can't wait.
 
 ## Git and pull requests
 
-- `main` is protected: every change goes through a PR.
+- `main` is protected: every change goes through a PR. Changes reach it only through a release PR, apart from urgent fixes (see [Releasing the site](#releasing-the-site)).
 - Branches are `type/short-description`, e.g. `docs/breadcrumbs-default-label`.
 - Commits follow Conventional Commits, without an issue scope (this repo has no backlog of its own): `docs: …`, `fix: …`, `feat: …`, `chore: …`.
 - If AI was used for the change, end the commit message with a `Co-Authored-By: Claude <noreply@anthropic.com>` trailer.
